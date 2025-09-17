@@ -1,0 +1,8 @@
+<div style="text-align: center;">
+	<h1 style="color: #343a40; margin-bottom: 1rem;">Chào mừng bạn đến với Demo App!</h1>
+	<p style="font-size: 1.2rem; color: #555;">Bạn đã đăng nhập thành công. Đây là trang chính của ứng dụng.</p>
+	<img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png" alt="Welcome" style="width:120px; margin-top:2rem;">
+	<div style="margin-top:2rem;">
+		<%= button_to 'Đăng xuất', destroy_user_session_path, method: :delete, form: { style: 'display:inline' }, class: 'btn btn-danger' %>
+	</div>
+</div>

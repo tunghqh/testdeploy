@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Logonapp</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body style="background: #f8f9fa; font-family: Arial, sans-serif;">
+    <header style="background: #343a40; color: #fff; padding: 1rem;">
+      <h1 style="margin: 0; font-size: 2rem;">Demo App</h1>
+      <nav style="margin-top: 0.5rem;">
+        <a href="<%= root_path %>" style="color: #fff; margin-right: 1rem; text-decoration: none;">Home</a>
+        <% if user_signed_in? %>
+          <span>Xin chào, <%= current_user.email %></span>
+          <%= link_to 'Đăng xuất', destroy_user_session_path, method: :delete, style: 'color: #fff; margin-left: 1rem;' %>
+        <% else %>
+          <%= link_to 'Đăng nhập', new_user_session_path, style: 'color: #fff; margin-right: 1rem;' %>
+          <%= link_to 'Đăng ký', new_user_registration_path, style: 'color: #fff;' %>
+        <% end %>
+      </nav>
+    </header>
+    <main style="max-width: 800px; margin: 2rem auto; background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+      <% if notice %>
+        <p class="notice" style="color: green;"><%= notice %></p>
+      <% end %>
+      <% if alert %>
+        <p class="alert" style="color: red;"><%= alert %></p>
+      <% end %>
+      <%= yield %>
+    </main>
+  </body>
+</html>
